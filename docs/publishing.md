@@ -36,7 +36,7 @@ gh workflow run pages.yml --ref main --repo "$owner/copilot-app-starter-pack"
 
 Every push to `main` builds **only `docs/`** with Jekyll, uploads `_site/` and deploys through the `github-pages` environment. Markdown links are rewritten by `jekyll-relative-links`; `jekyll-optional-front-matter` includes guides without YAML headers.
 
-5. Copy the actual site URL from **Settings → Pages** after a successful deployment. Open the index and follow the demo-flow and guide links before sharing.
+5. Copy the actual site URL from **Settings → Pages** after a successful deployment. Open the index and follow the guide links before sharing. Presenter notes stay in the root README, outside the Pages source.
 
 ## Private organisation alternative
 Private Pages requires an eligible organisation-owned repository on GitHub Enterprise Cloud. A private repo alone does **not** make its Pages site private. For a private organisation copy, choose **Private** under **GitHub Pages visibility** before running the workflow. Access follows repository read access, not automatic access for all organisation members.

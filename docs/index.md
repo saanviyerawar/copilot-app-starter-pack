@@ -5,12 +5,12 @@ home: true
 ---
 <section class="hero" aria-labelledby="session-title">
   <div>
-    <p class="eyebrow">35-minute session / Developer reference</p>
+    <p class="eyebrow">Developer enablement / Reference library</p>
     <h1 id="session-title">GitHub Copilot<br>App Enablement</h1>
     <p class="hero-lead">Bring the agents, skills and instructions you already use in VS Code and CLI. See how they fit into the app, with your repository at the centre.</p>
     <div class="hero-actions">
-      <a class="button button-primary" href="{{ '/demo-flow.html' | relative_url }}">Open the demo flow <span aria-hidden="true">&#8594;</span></a>
-      <a class="button" href="{{ '/00-bring-your-customisations.html' | relative_url }}">Bring your setup <span aria-hidden="true">&#8599;</span></a>
+      <a class="button button-primary" href="{{ '/00-bring-your-customisations.html' | relative_url }}">Bring your setup <span aria-hidden="true">&#8594;</span></a>
+      <a class="button" href="#guides-title">Browse the guides <span aria-hidden="true">&#8595;</span></a>
     </div>
     <p class="hero-meta">Pacific National kiosk hackathon &middot; 8 December 2026<br>App features, Integrated Canvas, Projects, harnesses and toolkits.</p>
   </div>
@@ -34,31 +34,15 @@ home: true
   </p>
 </aside>
 
-<section class="home-section" aria-labelledby="journey-title">
-  <div class="section-heading">
-    <h2 id="journey-title">The session at a glance</h2>
-    <a href="{{ '/demo-flow.html' | relative_url }}">Full presenter flow <span aria-hidden="true">&#8594;</span></a>
-  </div>
-  <p class="section-intro">A focused app tour, with one small task connecting the surfaces. No agent basics, no live rebuild.</p>
-  <ol class="journey">
-    <li><time datetime="09:10">9:10</time><strong>Why the app</strong><span>3 min / Set the scene</span></li>
-    <li><time datetime="09:13">9:13</time><strong>App features</strong><span>7 min / Modes and review</span></li>
-    <li><time datetime="09:20">9:20</time><strong>Projects</strong><span>7 min / VS Code + CLI hand-off</span></li>
-    <li><time datetime="09:27">9:27</time><strong>Integrated Canvas</strong><span>7 min / Plan, preview, diff</span></li>
-    <li><time datetime="09:34">9:34</time><strong>Harnesses</strong><span>7 min / Agents, skills, tools</span></li>
-    <li><time datetime="09:41">9:41</time><strong>Wrap up</strong><span>4 min / Guardrails and links</span></li>
-  </ol>
-</section>
-
 <section class="home-section" aria-labelledby="path-title">
   <div class="section-heading"><h2 id="path-title">Find your starting point</h2></div>
-  <p class="section-intro">Presenting, moving your setup, or looking something up? Start with the guide that fits.</p>
+  <p class="section-intro">Setting up, moving your customisations, or looking something up? Start with the guide that fits.</p>
   <div class="path-grid">
     <article class="path-card">
-      <span class="card-label">For the presenter</span>
-      <h3>Run the session</h3>
-      <p>The 35-minute run sheet, talk track, prompts and fallbacks in one place.</p>
-      <a href="{{ '/demo-flow.html' | relative_url }}">Open the demo flow <span aria-hidden="true">&#8594;</span></a>
+      <span class="card-label">For getting started</span>
+      <h3>Get the app ready</h3>
+      <p>Check installation, account access and your first repository session.</p>
+      <a href="{{ '/01-install.html' | relative_url }}">Install and sign in <span aria-hidden="true">&#8594;</span></a>
     </article>
     <article class="path-card">
       <span class="card-label">For developers</span>
@@ -77,7 +61,7 @@ home: true
 
 <section class="home-section" aria-labelledby="guides-title">
   <div class="section-heading"><h2 id="guides-title">The reference library</h2></div>
-  <p class="section-intro">Six short guides to support the demo and the work that follows. Community toolkits and integrations stay optional.</p>
+  <p class="section-intro">Six short guides for the hackathon and the work that follows. Community toolkits and integrations stay optional.</p>
   <div class="guide-grid">
 <!-- Generated HTML stays flush-left to avoid Markdown code-block indentation. -->
 {% for group in site.data.navigation %}

@@ -53,4 +53,4 @@ Finish or pause the previous agent before another agent edits the same checkout.
 
 Community toolkits and MCP servers are optional. Existing repository files are enough to start; do not copy credentials or assume one client's permissions carry over to another.
 
-[Presenter demo flow](demo-flow.md) · [Guide index](index.md) · [Next: install and sign in](01-install.md)
+[Guide index](index.md) · [Next: install and sign in](01-install.md)

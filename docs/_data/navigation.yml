@@ -2,10 +2,7 @@
   items:
     - title: Overview
       url: /
-      summary: The session journey and reference library.
-    - title: Presenter demo flow
-      url: /demo-flow.html
-      summary: The full 35-minute run sheet, prompts and fallbacks.
+      summary: The developer reference library.
 - title: Bring your setup
   items:
     - title: Bring your customisations
