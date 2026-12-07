@@ -2,6 +2,10 @@
 
 **Pacific National kiosk hackathon | Tue 8 Dec 2026 | 9:10-9:45 am AEDT | 35 minutes**
 
+**Session focus:** Copilot app features and Integrated Canvas, Projects. Harnesses and toolkits.
+
+The segments below total 35 minutes. The VS Code/CLI-to-app hand-off makes these topics concrete without turning the session into an agent-basics tutorial.
+
 **Audience:** developers already using Copilot agents in VS Code/CLI, mostly working in Azure DevOps.
 
 **Outcome:** open the seeded kiosk in the app, bring existing instructions/agents/skills into the workflow, and complete a small Plan -> Interactive -> review loop. This is app enablement, not an introduction to agents or a live rebuild.
@@ -12,7 +16,7 @@
 |---|---|---|---|
 | 9:10 | 3 | Why the app | Issue -> plan -> build -> review -> PR -> Actions -> Sandpit |
 | 9:13 | 7 | Copilot app features | Sessions, modes, available models and a prepared PR |
-| 9:20 | 7 | Projects | Open the kiosk, orient a session and find repo instructions |
+| 9:20 | 7 | Projects and cross-client hand-off | VS Code / CLI -> GitHub Copilot app using the same repo, task and rules |
 | 9:27 | 7 | Integrated Canvas | Review a plan, preview the kiosk and inspect a diff |
 | 9:34 | 7 | Harnesses and toolkits | Reuse instructions, a read-only agent and a skill; optional tools |
 | 9:41 | 4 | Close and hand-off | Share this pack, guardrails and the first build-sprint task |
@@ -22,6 +26,7 @@
 
 - Sign in with an approved account and confirm access to the seeded kiosk repo.
 - Prepare a local clone, a small demo issue and a feature branch. Confirm the kiosk's documented install, test and start commands; this pack has no runnable sample app.
+- Open the same clone in VS Code, confirm Copilot CLI is ready if using it, and rehearse the app hand-off. Record the expected checkout path and branch; do not assume session history or uncommitted work transfers to a separate checkout.
 - Merge only the selected customisations using the [import checklist](00-bring-your-customisations.md). Do not copy this pack's Pages workflow into the kiosk.
 - Have the kiosk running with synthetic data and its documented mock-backend fallback.
 - Prepare a small implementation diff, test output and screenshots in case live generation is slow. Keep recordings free of credentials and employee data.
@@ -45,18 +50,22 @@ Keep the architecture explanation short; the next hackathon session covers desig
 
 **Say:** "Start with a plan, implement a bounded task, inspect the evidence and review before merging."
 
-## 9:20 - Projects: bring the repo and its context (7 min)
+## 9:20 - Projects: VS Code / CLI to the GitHub Copilot app (7 min)
 
-1. Open the seeded kiosk repository. Use a pre-cloned local folder if cloning or permissions fail. Exact Project/repository labels depend on the installed build (verify).
-2. Start a Plan session with:
+**Use one task:** plan a 60-second idle timeout. Do not generate separate implementations in three clients.
 
-   > Explain this repo's structure and how to run it locally. Read the repository instructions first. Do not change files.
+| Within this segment | Surface | Demo action |
+|---|---|---|
+| First 2 min | VS Code | Start in the existing kiosk clone. Show the branch, `AGENTS.md`, `.github/copilot-instructions.md`, one custom agent and the skill folder |
+| Next 1 min | Copilot CLI | From that clone, run `copilot` if ready. Ask which repository rules apply to the idle-timeout task, without editing; use a prepared response if slow |
+| Next 3 min | GitHub Copilot app | Open the existing local clone with the supported controls (verify). Check the actual checkout and branch, then start a Plan session with the prompt below |
+| Last 1 min | Compare | Show the same repository files and explain the boundaries: shared code/context files, not automatic chat-history or permission transfer |
 
-3. Open `AGENTS.md` and `.github/copilot-instructions.md`. Explain that team rules belong in version-controlled files, not only in personal app settings.
-4. Show the path-scoped rules and confirm their globs match the kiosk's actual layout.
-5. Explain one task per session. For parallel changes, use separate worktrees/clones and confirm isolation; a second session alone does not guarantee a separate checkout.
+> Read AGENTS.md and the repository Copilot instructions. Inspect the current branch and uncommitted diff. Explain the existing work and how to continue the idle-timeout task, including tests. List any missing context. Do not change files.
 
-**Say:** "Bring your existing rules with you. Merge the examples; do not overwrite what already works."
+Use the [read-only checkout checks and import checklist](00-bring-your-customisations.md). If the app opens an isolated worktree or another branch, state that explicitly; do not claim uncommitted edits have moved. Pause the previous editing agent before switching surfaces.
+
+**Say:** "Same project, same task, same version-controlled rules - a different surface. You do not need to rewrite your agents, but you do need to check discovery, tools and permissions. The app does not automatically inherit this chat."
 
 ## 9:27 - Integrated Canvas: plan, preview and review (7 min)
 
@@ -67,7 +76,7 @@ Use the seeded kiosk, not this reference pack:
 1. Review the plan in chat or an available document panel. Check assumptions before approving implementation.
 2. In Interactive, approve one small, bounded change on the feature branch. If generation runs past the timebox, switch to the prepared diff rather than skipping review.
 3. Use the repo's documented start command and an available browser preview to inspect the screen at kiosk and mobile widths. Browser panels, resizing and screenshot tools depend on the build (verify); a normal browser is the fallback.
-4. Inspect the diff, ask about one line and show test evidence. Distinguish tests actually run from prepared output.
+4. Inspect the diff, ask about one line and show test evidence. If using the same checkout, return briefly to VS Code to show the same changed files; with an isolated checkout, compare the intended branch/commit instead. Distinguish tests actually run from prepared output.
 
 **Say:** "The useful loop is plan, running UI, diff and evidence - not accepting generated code unseen."
 

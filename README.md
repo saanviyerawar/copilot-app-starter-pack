@@ -5,7 +5,7 @@ Use it during the build sprints and afterwards to keep practising.
 
 This is a **reference pack**, not the runnable kiosk. Use the seeded kiosk repository for application code, tests and Sandpit deployment.
 
-**Start here:** [Published guides](https://saanviyerawar.github.io/copilot-app-starter-pack/) · [35-minute presenter demo flow](docs/demo-flow.md).
+**Start here:** [Published guides](https://saanviyerawar.github.io/copilot-app-starter-pack/) · [35-minute presenter demo flow](docs/demo-flow.md), including the VS Code/CLI-to-app hand-off.
 
 The repository and site are intentionally **public**. Keep employee data, secrets and internal meeting details out of both.
 
