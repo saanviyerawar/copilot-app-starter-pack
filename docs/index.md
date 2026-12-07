@@ -1,6 +1,8 @@
-# GitHub Copilot app — PN Developer Starter Pack
+# GitHub Copilot App Enablement Session
 
 Reference guides for the 35-minute enablement session and the following build sprints. Times below are independent follow-up estimates, not the live agenda. This pack is not a runnable kiosk.
+
+**Presenting the session?** Use the [35-minute demo flow](demo-flow.md): app features, Projects, Integrated Canvas, harnesses and toolkits.
 
 | # | Guide | Time |
 |---|---|---|

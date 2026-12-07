@@ -1,5 +1,5 @@
-title: GitHub Copilot app — PN Starter Pack
-description: Get hands-on with the GitHub Copilot app after the enablement session
+title: GitHub Copilot App Enablement Session
+description: A 35-minute demo flow and developer guides for app features, Integrated Canvas, Projects, harnesses and toolkits
 theme: jekyll-theme-primer
 plugins:
   - jekyll-optional-front-matter

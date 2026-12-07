@@ -1,11 +1,15 @@
-# GitHub Copilot app — Developer Starter Pack (Pacific National)
+# GitHub Copilot App Enablement Session — Starter Pack
 
 Hands-on follow-up to the **GitHub Copilot App Enablement Session** (Day 1 of the PN Kiosk Hackathon, Tue 8 Dec 2026).
 Use it during the build sprints and afterwards to keep practising.
 
 This is a **reference pack**, not the runnable kiosk. Use the seeded kiosk repository for application code, tests and Sandpit deployment.
 
-> **Site URL:** `https://<pn-org>.github.io/copilot-app-starter-pack/` is a public-site pattern only. Private Pages uses a different hostname. Share the actual URL from repository **Settings → Pages** after following the [publishing guide](docs/publishing.md).
+**Start here:** [Published guides](https://saanviyerawar.github.io/copilot-app-starter-pack/) · [35-minute presenter demo flow](docs/demo-flow.md).
+
+The repository and site are intentionally **public**. Keep employee data, secrets and internal meeting details out of both.
+
+> **For an organisation copy:** `https://<pn-org>.github.io/copilot-app-starter-pack/` is a public-site pattern only. Private Pages uses a different hostname. Use the actual URL from repository **Settings → Pages** after following the [publishing guide](docs/publishing.md).
 
 ## 15-minute quick start
 | Step | Do this | Done when |
@@ -19,7 +23,7 @@ This is a **reference pack**, not the runnable kiosk. Use the seeded kiosk repos
 ## What's inside
 | Path | Purpose |
 |---|---|
-| [docs/](docs/index.md) | Guides 00–06, cheat sheet and publishing guide — also published as GitHub Pages |
+| [docs/](docs/index.md) | Presenter demo flow, guides 00–06, cheat sheet and publishing guide — also published as GitHub Pages |
 | [AGENTS.md](AGENTS.md) | Reference-pack rules and example kiosk brief |
 | `.github/copilot-instructions.md` | Repository custom instructions |
 | `.github/instructions/*.instructions.md` | Path-scoped instructions (Next.js front end, API contracts) |

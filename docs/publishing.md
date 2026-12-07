@@ -1,6 +1,8 @@
 # Publishing this pack
 
-## Create the private repository
+This reference repository and its Pages site are intentionally **public**. The private-repository commands below are a safe starting point for an organisation copy, not a requirement to change this repository back to private.
+
+## Create a repository copy
 Run these PowerShell commands from this pack's root only when ready to publish. Replace `<pn-org>` with the approved organisation. Do not paste credentials into commands or files.
 
 If the folder has not yet been committed:
@@ -22,12 +24,11 @@ git push -u origin main
 
 Confirm the authenticated account can create a private repo in that organisation. These commands create and push a repository; they do not enable Pages or deploy the kiosk.
 
-## Enable GitHub Pages
-1. **Before publishing**, confirm that PN uses GitHub Enterprise Cloud and permits private Pages sites and the workflow's actions. A private repo alone does **not** make its Pages site private.
+## Enable public GitHub Pages
+1. **Before publishing**, confirm that all repository content and published guides are approved for public access. GitHub Free supports Pages from public repositories; never change a private repo to public without the owner's approval.
 2. In repository **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source. Do not choose branch-based publishing or a `/docs` folder source.
-3. Under **GitHub Pages visibility**, choose **Private** before running the publishing workflow. Access follows repository read access, not automatic access for all organisation members. If private publishing is unavailable, stop and use the repo-only guides.
-4. Check **Settings → Actions → General** permits the actions used in `.github/workflows/pages.yml`, and that any `github-pages` environment restrictions permit `main`. The workflow requests its own `contents: read`, `pages: write` and `id-token: write` permissions; do not grant blanket write permissions.
-5. After setup, run the workflow manually or push to `main`. The first push may fail if Pages was not enabled yet; rerun after configuring it:
+3. Check **Settings → Actions → General** permits the actions used in `.github/workflows/pages.yml`, and that any `github-pages` environment restrictions permit `main`. The workflow requests its own `contents: read`, `pages: write` and `id-token: write` permissions; do not grant blanket write permissions.
+4. After setup, run the workflow manually or push to `main`. The first push may fail if Pages was not enabled yet; rerun after configuring it:
 
 ```powershell
 gh workflow run pages.yml --ref main --repo "$owner/copilot-app-starter-pack"
@@ -35,7 +36,12 @@ gh workflow run pages.yml --ref main --repo "$owner/copilot-app-starter-pack"
 
 Every push to `main` builds **only `docs/`** with Jekyll, uploads `_site/` and deploys through the `github-pages` environment. Markdown links are rewritten by `jekyll-relative-links`; `jekyll-optional-front-matter` includes guides without YAML headers.
 
-6. Copy the actual site URL from **Settings → Pages** after a successful deployment. Private sites have a unique hostname; do not construct the URL from the organisation name. Open the index and follow a guide link before sharing.
+5. Copy the actual site URL from **Settings → Pages** after a successful deployment. Open the index and follow the demo-flow and guide links before sharing.
+
+## Private organisation alternative
+Private Pages requires an eligible organisation-owned repository on GitHub Enterprise Cloud. A private repo alone does **not** make its Pages site private. For a private organisation copy, choose **Private** under **GitHub Pages visibility** before running the workflow. Access follows repository read access, not automatic access for all organisation members.
+
+Private sites have a unique hostname; copy the actual URL from **Settings → Pages** rather than constructing one. If private publishing is unavailable, keep the copy private and use the repo-only guides instead.
 
 See GitHub's [private Pages requirements](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/about-privately-published-github-pages-sites) and [visibility settings](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site). Organisation policy and private Pages entitlement still need checking with the PN admin (verify).
 
