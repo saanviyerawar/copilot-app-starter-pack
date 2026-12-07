@@ -57,9 +57,24 @@ The segments below total 35 minutes. The VS Code/CLI-to-app hand-off makes these
 
 **Audience:** developers already using Copilot agents in VS Code/CLI, mostly working in Azure DevOps.
 
-**Outcome:** open the seeded kiosk in the app, bring existing instructions/agents/skills into the workflow, and complete a small Plan -> Interactive -> review loop. This is app enablement, not an introduction to agents or a live rebuild.
+**Outcome:** use a synthetic kiosk to show repository context, a small Plan -> Interactive -> review loop, and a connector-backed requirements hand-off. Explain how the same workflow applies to the seeded hackathon application. This is app enablement, not an introduction to agents or a live rebuild.
 
-**One story throughout:** inspect a small idle-timeout change in the seeded kiosk, carry its context across clients, read its synthetic acceptance criteria through an approved MCP connection, and review the prepared PR. The timeout is a teaching example, not an approved product requirement.
+**One story throughout:** inspect the idle-timeout change in the [private synthetic kiosk demo](https://github.com/saanviyerawar/copilot-kiosk-demo), carry its context across VS Code/CLI/app, retrieve the same synthetic acceptance criteria through **Work IQ**, and compare those criteria with the draft PR's code and tests. The timeout is a teaching example, not an approved product requirement.
+
+#### Demo identity and readiness
+
+| Item | Use in this walkthrough |
+|---|---|
+| Repository | [copilot-kiosk-demo](https://github.com/saanviyerawar/copilot-kiosk-demo), a private synthetic Next.js/TypeScript demo, not the PN application |
+| Separate implementation session | **Synthetic kiosk timeout PR** in the presenter's Copilot app |
+| PR | The synthetic kiosk's idle-timeout/session-clearing draft PR, once created. No PR URL is available yet; do not substitute the documentation-navigation PR. |
+| Connector | **Work IQ**, already connected in the presenter's environment; verify its selected account, source access and available read tools in the demo client |
+| External source | **Demo kiosk acceptance criteria - synthetic**, containing A1-A4 below; prepare it in an approved test source before demonstrating the read |
+| Comparison | Retrieved A1-A4 -> same synthetic issue -> same draft PR -> corresponding code, tests and head-commit checks |
+
+**Current preparation status:** the synthetic repository exists, but the implementation session is paused at its repository trust card. The runnable kiosk, issue, draft PR and test evidence are not yet confirmed ready. Work IQ being connected does not mean the synthetic document has been uploaded or a demo read has succeeded.
+
+**Say:** "This is a synthetic kiosk aligned with the hackathon theme. It does not connect to TMS, contain employee data or deploy to the Azure Sandpit. Work IQ reads our synthetic requirements document; the kiosk application itself does not call Work IQ."
 
 **Jump to:** [Preparation](#before-the-session) | [PR showcase](#pr-showcase-last-5-minutes) | [Dashboard](#dashboard-last-2-minutes) | [MCP showcase](#connector-and-mcp-showcase-next-2-minutes) | [Fallbacks](#timebox-and-fallback-rules).
 
@@ -79,15 +94,15 @@ The segments below total 35 minutes. The VS Code/CLI-to-app hand-off makes these
 
 The supplied screenshot confirms these sidebar labels: **New**, **Pull requests**, **Issues**, **Dashboards**, **Automations** and **Customize**. Use those exact labels when pointing at the app. Controls inside each view still need checking in the installed build (verify).
 
-Privately bookmark the real application issue, prepared PR, synthetic source document and relevant Actions run. No application PR or issue URL is supplied by this reference pack; select actual items during preparation rather than inventing a number or link.
+Privately bookmark the synthetic kiosk issue, its draft PR once created, the approved synthetic source document and any relevant Actions run. Confirm each real URL and result before the walkthrough; do not invent a PR number, successful check or deployment. The seeded PN application is event context, not the demo repository.
 
 | Prepare | Rehearsal check | Ready fallback |
 |---|---|---|
-| Approved account and kiosk clone | The app, VS Code and CLI can inspect the intended repository; record its actual path and branch | Approved pre-cloned repository and synthetic screenshots |
+| Approved account and synthetic kiosk clone | The app, VS Code and CLI can inspect `copilot-kiosk-demo`; record its actual path and branch | Prepared synthetic evidence if the runnable demo is not ready |
 | One small issue and prepared PR | PR belongs to the kiosk, references the intended issue, has a small diff and relevant tests; note its head commit | Saved diff and genuine check output, labelled as prepared |
 | Repository customisations | Read the existing rules; merge only the selected examples using the [import checklist](docs/00-bring-your-customisations.md) | Open `AGENTS.md`, the reviewer agent and skill files directly |
-| Running kiosk | Documented install/test/start commands and mock-backend configuration are known | Prepared preview and test evidence; this pack has no runnable app |
-| MCP-backed connection | Approved server, authenticated account, supported read tools and scope are confirmed before the session (verify) | Prepared, redacted recording of a real successful call |
+| Running synthetic kiosk | Its documented install/test/start commands are known; use synthetic local state without external API calls | Prepared preview and test evidence; this pack has no runnable app |
+| Work IQ connection | Connected account, exact synthetic document access, supported read tools and MCP exposure are confirmed before the session (verify) | Prepared, redacted recording of a real successful call |
 | Synthetic external document | Contains only the fixture below; the selected connection can read that exact source | Show the fixture locally and state that no connected read occurred |
 | Dashboard | An approved synthetic board is available in **Dashboards**, if supported; check what it displays and whether it refreshes (verify) | Saved synthetic HTML artifact in a supported browser preview |
 | Disabled automation | Repository, proposed schedule/timezone, execution location, owner and output destination are known | Plain-text proposal, clearly labelled not scheduled |
@@ -110,7 +125,9 @@ A4: Tests cover expiry, activity reset, session clearing and timer cleanup.
 Out of scope: authentication redesign, production data and deployment changes.
 ```
 
-Use the same criteria in the prepared issue/PR where appropriate. Keep the test document's private link out of this public README. Do not use the real event agenda or customer documents as demo fixtures.
+Use these same criteria in the synthetic kiosk issue and draft PR. The implementation session is tasked with preparing `fixtures/acceptance-criteria.md`; once that file exists, use it as the source for the approved test document, checking that A1-A4 agree. Uploading the document and confirming Work IQ can retrieve it are separate preparation steps, not completed actions.
+
+Keep the test document's private link out of this public README. Do not use the real event agenda or customer documents as demo fixtures.
 
 ### 9:10 - Opening: why the app (3 min)
 
@@ -136,7 +153,7 @@ Use the first two minutes to show an existing repository session, explain **Plan
 
 #### PR showcase (last 5 minutes)
 
-Use a real, small PR in the seeded application repository, prepared before the session. This walkthrough does not create, approve or merge it.
+Use the actual idle-timeout draft PR in `copilot-kiosk-demo`, once the separate session has created it. It is a real GitHub PR for synthetic application code, not a PN application PR or a documentation-navigation change. This walkthrough does not create, approve or merge it.
 
 | Within this showcase | Click or action | Evidence and talk track |
 |---|---|---|
@@ -196,7 +213,7 @@ git diff --stat
 **Transition:** "With the context explicit, we can inspect a plan, a running screen and the evidence side by side."
 ### 9:27 - Integrated Canvas: plan, preview, review and dashboard (7 min)
 
-Use the seeded kiosk, not this reference pack:
+Use the runnable synthetic `copilot-kiosk-demo` once ready, not this documentation pack. Its preview demonstrates the kiosk behaviour only; do not claim gateway integration or Sandpit delivery:
 
 > Plan an idle timeout that returns to the sign-on screen after 60 seconds and clears session state. Identify the affected files and tests. Do not implement yet.
 
@@ -249,7 +266,9 @@ The `plan-issue` prompt body is a fallback if slash-command/input-variable suppo
 
 #### Connector and MCP showcase (next 2 minutes)
 
-**Primary example:** the approved Work IQ connection reading **Demo kiosk acceptance criteria - synthetic**. To demonstrate MCP specifically, confirm during rehearsal that this connection is exposed through an approved MCP server in the demo installation (verify). Do not describe every connector as MCP-backed.
+**Primary connector: Work IQ.** Read **Demo kiosk acceptance criteria - synthetic**, the A1-A4 source for the `copilot-kiosk-demo` timeout PR. This is a requirements-to-code demonstration, not a generic document summary or a connection to the kiosk's TMS backend.
+
+Work IQ is connected in the presenter's environment, but the exact synthetic source and read must be prepared and verified. To demonstrate MCP specifically, confirm during rehearsal that this connection is exposed through an approved MCP server in the demo installation (verify). Do not describe every connector as MCP-backed.
 
 **Say:** "A connector is the service integration. MCP is one way an integration exposes tools to the agent. The model still needs the right tool, account, scope and permission for this particular read."
 
@@ -268,7 +287,7 @@ Use the integration entry actually available in **Customize**, or the client-spe
 
 **Optional follow-up if the source and PR diff are both available in this conversation:**
 
-> Compare those retrieved synthetic criteria with the PR diff already supplied here. For each criterion, label the evidence supported, contradicted or not demonstrated, and cite the relevant source or file. Do not fetch additional private sources or write anything.
+> Compare the retrieved A1-A4 with the idle-timeout draft PR from copilot-kiosk-demo whose diff and tests are already supplied here. For each criterion, label the evidence supported, contradicted or not demonstrated, and cite the retrieved source and relevant file/test. Confirm the 60-second threshold, activity reset, session clearing and timer cleanup separately. Do not fetch additional private sources, modify the PR or write anything.
 
 The optional follow-up must fit the existing two-minute slot; otherwise use a prepared comparison. Do not assume an app PR view and a separate conversation automatically share context.
 
@@ -307,6 +326,7 @@ Use the final minute to recap the boundary: customisations shape behaviour, conn
 - Share the [guide index](docs/index.md), [import checklist](docs/00-bring-your-customisations.md) and [cheat sheet](docs/cheat-sheet.md).
 - Point to the eight developer modules as reference material for the build sprints, not eight extra exercises in this session.
 - Reconnect the story: issue -> reusable context -> plan/preview -> PR evidence; **Customize**, the connector, **Dashboards** and **Automations** support that loop rather than replacing it.
+- State the transfer to the hackathon: use the team's seeded application and approved contracts for the actual build sprints; the synthetic demo is not production implementation or evidence of PN integration.
 - First build-sprint task: open the seeded repo, confirm the applicable instructions, then propose one small issue and plan.
 - Repeat the guardrails: synthetic data only; no employee data, secrets or production URLs; peer review and required Actions checks before merging.
 - Record time, blockers and available usage metrics for the Day 2 playback. Defer cloud-agent and tokenomics detail to their dedicated sessions.
