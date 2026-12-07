@@ -44,6 +44,7 @@ Finish or pause the previous agent before another agent edits the same checkout.
 | Repository brief | `AGENTS.md` | Merge the example kiosk brief, not the reference-pack instructions |
 | Shared instructions | `.github/copilot-instructions.md` | Merge kiosk rules into the existing file |
 | Path-scoped rules | `.github/instructions/nextjs.instructions.md`, `.github/instructions/api-contracts.instructions.md` | Adapt `applyTo` globs to the actual layout |
+| Implementation agent | `.github/agents/kiosk-builder.agent.md` | Confirm discovery and supported tool aliases; review its edits and command permissions |
 | Read-only agents | `.github/agents/kiosk-reviewer.agent.md`, `.github/agents/api-contract-checker.agent.md` | Confirm discovery and supported tool aliases in each client |
 | Skill | `.github/skills/kiosk-ui-check/SKILL.md` | Copy the whole skill folder; confirm local start command and browser tools |
 | Prompt templates | `.github/prompts/plan-issue.prompt.md`, `.github/prompts/write-tests.prompt.md` | VS Code prompt-file support depends on the harness; app/CLI slash-command support (verify). Fallback: paste the body and replace its input variables |

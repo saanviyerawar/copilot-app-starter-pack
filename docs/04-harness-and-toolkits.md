@@ -6,7 +6,7 @@ The **harness** is everything around the model that makes the agent reliable in 
 |---|---|---|
 | Repo brief | `AGENTS.md` | Reference-pack rules plus an example kiosk brief |
 | Custom instructions | `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md` | Kiosk conventions, path-scoped rules |
-| Custom agents | `.github/agents/*.agent.md` | `kiosk-reviewer`, `api-contract-checker` |
+| Custom agents | `.github/agents/*.agent.md` | `kiosk-builder` implements changes; `kiosk-reviewer` and `api-contract-checker` are read-only |
 | Prompts | `.github/prompts/*.prompt.md` | `plan-issue`, `write-tests`; app/CLI invocation needs checking (verify) |
 | Skills | `.github/skills/<name>/SKILL.md` | `kiosk-ui-check` |
 | Tools (MCP) | Client-specific configuration | No MCP configuration is bundled; use PN-approved servers only |

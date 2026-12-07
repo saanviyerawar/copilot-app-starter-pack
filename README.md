@@ -30,7 +30,7 @@ The repository and site are intentionally **public**. Keep employee data, secret
 | [AGENTS.md](AGENTS.md) | Reference-pack rules and example kiosk brief |
 | `.github/copilot-instructions.md` | Repository custom instructions |
 | `.github/instructions/*.instructions.md` | Path-scoped instructions (Next.js front end, API contracts) |
-| `.github/agents/` | Custom agents (kiosk reviewer, API contract checker) |
+| `.github/agents/` | Custom agents (kiosk builder, kiosk reviewer, API contract checker) |
 | `.github/prompts/` | Reusable prompts (plan an issue, write tests) |
 | `.github/skills/` | Agent skill example (kiosk UI check) |
 | `.github/ISSUE_TEMPLATE/` | "Copilot-ready" issue template |
