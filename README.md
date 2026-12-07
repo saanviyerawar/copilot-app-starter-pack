@@ -67,15 +67,18 @@ The segments below total 35 minutes. The VS Code/CLI-to-app hand-off makes these
 |---|---|
 | Repository | [copilot-kiosk-demo](https://github.com/saanviyerawar/copilot-kiosk-demo), a private synthetic Next.js/TypeScript demo, not the PN application |
 | Separate implementation session | **Work IQ kiosk sample PR** in the presenter's Copilot app |
-| PR | The synthetic kiosk's idle-timeout/session-clearing draft PR, once created. No PR URL is available yet; do not substitute the documentation-navigation PR. |
+| PR | [Draft PR #2: expire synthetic kiosk sessions after 60 seconds idle](https://github.com/saanviyerawar/copilot-kiosk-demo/pull/2), open and unmerged; do not substitute the documentation-navigation PR |
+| Feature commit | `696c42db3ff0a1b9c129c0c47ed3f0f158a353cd` on `demo/inactivity-timeout`, targeting `main` |
 | Baseline | [Committed manual-sign-off baseline](https://github.com/saanviyerawar/copilot-kiosk-demo/commit/07490fc446dd0bc0c2c76f00f37f33f70a125ed3), with a runnable Next.js/TypeScript app |
 | Connector | **Work IQ**, successfully called with supplied synthetic text in this conversation and the nested implementation session; no enterprise retrieval was requested |
 | Input | The A1-A4 synthetic criteria below, supplied directly in the Work IQ prompt; no document upload is needed for the primary demo |
-| Comparison | Supplied A1-A4 -> Work IQ testable brief -> synthetic kiosk draft PR -> corresponding code/tests and commit-specific evidence |
+| Comparison | Supplied A1-A4 -> Work IQ testable brief -> draft PR #2 -> corresponding code/tests and commit-specific evidence |
 
-**Confirmed preparation:** the manual-sign-off baseline has been pushed, the current implementation session is active without a trust blocker, and Work IQ has returned a synthetic-only acceptance/test brief. The timeout feature, draft PR and final test results are still pending confirmation. No GitHub Actions run or deployment is currently available for this demo repository. Do not present local validation as CI.
+**Confirmed preparation:** the runnable baseline and timeout feature are pushed, Work IQ returned a synthetic-only acceptance/test brief, and draft PR #2 is open, unmerged and has no auto-merge enabled. The repository remains private. No GitHub Actions checks or deployment are configured; the results below are local validation, not CI or Sandpit evidence.
 
 **Baseline checks reported by the implementation session:** `npm test` passed one test; `npm run typecheck`, `npm run lint` and `npm run build` exited successfully at baseline commit `07490fc`. These results validate the baseline, not the subsequent timeout feature.
+
+**Feature checks reported by the implementation session at `696c42d`:** `npm test` passed 12 tests; type-check, lint and production build passed. A temporary `npm start` smoke check returned HTTP 200 and displayed the synthetic kiosk/badge content, then the server was stopped. The tests cover exact expiry, both activity resets, session clearing, cleanup, repeated input, fresh sessions, Strict Mode and exact-boundary ordering. No remote checks are shown on this PR.
 
 **Say:** "This is a synthetic kiosk aligned with the hackathon theme. It does not connect to TMS, contain employee data or deploy to the Azure Sandpit. Work IQ turns the synthetic criteria we supply into a testable brief. The coding session implements it; GitHub CLI creates the PR. The kiosk itself does not call Work IQ."
 
@@ -93,12 +96,13 @@ npm run dev
 
 Open `http://localhost:3000`. Select **Sign on with DEMO-001**, enter a synthetic session note and select **Sign off**. The badge and note are in-memory demonstration state, not authentication or a real employee record. Do not edit the detached baseline checkout.
 
-When the draft PR exists, use a separate presenter checkout for the feature:
+Use a separate presenter checkout for the feature:
 
 ```powershell
 gh repo clone saanviyerawar/copilot-kiosk-demo copilot-kiosk-demo-feature
 Set-Location copilot-kiosk-demo-feature
-gh pr checkout <demo-pr-number>
+gh pr checkout 2
+git rev-parse HEAD
 npm ci
 npm test
 npm run typecheck
@@ -107,11 +111,11 @@ npm run build
 npm run dev
 ```
 
-Replace `<demo-pr-number>` only with the verified PR number. Run baseline and feature servers one at a time to avoid port conflicts. `npm start` is available after a successful build. The commands are documented entry points; their presence is not a claim that the feature's checks have passed.
+Compare `git rev-parse HEAD` with the PR's current head; the confirmed feature revision is `696c42d`. If the PR changes later, rerun checks for the new revision. Run baseline and feature servers one at a time to avoid port conflicts. `npm start` is available after a successful build.
 
 #### Baseline versus timeout evidence
 
-| Show | Baseline | Feature, once implemented and verified |
+| Show | Baseline | Feature in draft PR #2 |
 |---|---|---|
 | Sign-on | DEMO-001 opens a synthetic session | Same flow remains functional |
 | Manual sign-off | Clears in-memory session data and returns to sign-on | Same behaviour, with pending timeout cancelled |
@@ -139,7 +143,7 @@ Use focused test output to show the exact boundary quickly: active at 59,999 ms,
 
 The supplied screenshot confirms these sidebar labels: **New**, **Pull requests**, **Issues**, **Dashboards**, **Automations** and **Customize**. Use those exact labels when pointing at the app. Controls inside each view still need checking in the installed build (verify).
 
-Privately bookmark the synthetic kiosk issue, its draft PR once created, the baseline commit and the actual Work IQ response. Confirm each real URL and result before the walkthrough; do not invent a PR number, successful check or deployment. The seeded PN application is event context, not the demo repository.
+Bookmark draft PR #2, the baseline commit and the actual Work IQ response. This demo PR contains the criteria and implementation evidence; no dedicated criteria issue was created by the implementation session. Show the **Issues** view to explain the team's normal issue-first workflow, but do not imply an unrelated issue supplied this PR's requirements. The seeded PN application is event context, not the demo repository.
 
 | Prepare | Rehearsal check | Ready fallback |
 |---|---|---|
@@ -170,7 +174,7 @@ A4: Tests cover expiry, activity reset, session clearing and timer cleanup.
 Out of scope: authentication redesign, production data and deployment changes.
 ```
 
-Use these same criteria in the synthetic kiosk issue and draft PR. Check any committed fixture against A1-A4 before referencing it. The real Work IQ brief makes recognised activity explicit as `pointerdown`/`keydown` and adds deterministic boundary tests and cleanup cases.
+The synthetic criteria and Work IQ provenance are recorded in the private demo's `fixtures/work-iq-acceptance.json` and draft PR #2. Show them within the private demo rather than copying that fixture's contents or conversation references into this public README. The brief makes recognised activity explicit as `pointerdown`/`keydown` and adds deterministic boundary tests and cleanup cases.
 
 Keep the test document's private link out of this public README. Do not use the real event agenda or customer documents as demo fixtures.
 
@@ -182,11 +186,11 @@ Show the delivery path: issue, plan, branch, implementation, review, PR, Actions
 
 | Within this segment | Action | What to say or establish |
 |---|---|---|
-| First minute | Open **Issues** and select the issue bookmarked during preparation | "The task and acceptance criteria stay with the work item, not just in chat." |
+| First minute | Open **Issues** to explain the issue-first workflow, then use draft PR #2's criteria for this synthetic example | "In the team's application, start with an agreed work item. For this demo, the synthetic criteria are recorded with the PR." |
 | Second minute | Point to the intended repository and delivery path | Next.js/TypeScript, gateway APIs, mock fallback and non-production delivery |
 | Final minute | State the boundaries | Same task throughout; prepared evidence where necessary; human review before merge |
 
-**Expected on screen:** the correct issue and a small, explicit scope. Exact issue-detail controls depend on the build (verify); use the approved GitHub browser view if needed.
+**Expected on screen:** the Issues entry and a clear distinction between the team's issue-first workflow and this PR's synthetic criteria. Exact detail controls depend on the build (verify); use the approved GitHub browser view if needed.
 
 **Transition:** "First, let's see how the app helps us inspect the change we are going to discuss."
 
@@ -198,12 +202,12 @@ Use the first two minutes to show an existing repository session, explain **Plan
 
 #### PR showcase (last 5 minutes)
 
-Use the actual idle-timeout draft PR in `copilot-kiosk-demo`, once the separate session has created it. It is a real GitHub PR for synthetic application code, not a PN application PR or a documentation-navigation change. This walkthrough does not create, approve or merge it.
+Open [draft PR #2](https://github.com/saanviyerawar/copilot-kiosk-demo/pull/2) in `copilot-kiosk-demo`. It is a real GitHub PR for synthetic application code, not a PN application PR or a documentation-navigation change. This walkthrough does not create, approve or merge it.
 
 | Within this showcase | Click or action | Evidence and talk track |
 |---|---|---|
 | 0:00-0:45 | Open **Pull requests** and select the bookmarked PR | Confirm repository, PR title, source/base branches and head commit. "This is the actual change, not a generated summary." |
-| 0:45-1:45 | Show the linked issue and description; ask the explanation prompt below in a supported PR session (verify) | Connect the acceptance criteria to the diff. State whether the PR is open, draft or already merged; do not imply a different state. |
+| 0:45-1:45 | Show the PR description and synthetic criteria; ask the explanation prompt below in a supported PR session (verify) | Connect A1-A4 to the diff; do not invent a linked requirements issue. State the actual draft/open state. |
 | 1:45-2:45 | Inspect the changed session/timer code and corresponding tests | Ask about one concrete line or changed block. Point out cleanup, state clearing and missing edge cases. Use actual repository paths. |
 | 2:45-3:45 | Show genuine local test output for the feature commit; show Actions only if a corresponding run exists (verify) | Match evidence to the PR's current head. If CI is not configured, say so. Separate passed, failed, pending and not-run checks; do not treat a green build as deployment evidence. |
 | 3:45-4:30 | Ask the read-only review prompt below | Inspect one evidence-backed finding, or say no finding was established. Do not manufacture a defect for the demo. |
@@ -224,6 +228,8 @@ Use the actual idle-timeout draft PR in `copilot-kiosk-demo`, once the separate 
 Do not generate or update an Agent assessment block. Showing the PR and discussing its diff does not require an assessment.
 
 **Expected on screen:** one real PR, a small relevant diff, the corresponding tests and accurately labelled check evidence. If the app cannot display a detail, open that same PR in the approved GitHub browser view. If the PR is inaccessible, use the saved evidence and say it is prepared; do not substitute a different PR silently.
+
+**Files to point at:** `src/app/page.tsx` implements the timeout/session behaviour; `src/app/page.test.tsx` contains the deterministic tests. `AGENTS.md`, the private fixture and the demo README supply boundaries, provenance and run instructions. The exact expiry is a test assertion, not a claim that the presenter waited through it live.
 
 **Transition:** "Now let's bring the repository context behind this change from VS Code and CLI into the app."
 
@@ -258,7 +264,7 @@ git diff --stat
 **Transition:** "With the context explicit, we can inspect a plan, a running screen and the evidence side by side."
 ### 9:27 - Integrated Canvas: plan, preview, review and dashboard (7 min)
 
-Use the runnable synthetic `copilot-kiosk-demo` once ready, not this documentation pack. Its preview demonstrates the kiosk behaviour only; do not claim gateway integration or Sandpit delivery:
+Use the runnable synthetic `copilot-kiosk-demo` feature checkout, not this documentation pack. Its preview demonstrates the kiosk behaviour only; do not claim gateway integration or Sandpit delivery:
 
 > Plan an idle timeout that returns to the sign-on screen after 60 seconds and clears session state. Identify the affected files and tests. Do not implement yet.
 
@@ -324,7 +330,7 @@ Use the integration entry actually available in **Customize**, or the client-spe
 | 0:00-0:30 | Show the available Work IQ integration or actual call in the nested session (verify) | Identify the integration; keep account details, credentials and consent screens hidden |
 | 0:30-1:15 | Supply the synthetic criteria and send the prompt below, or show the genuine prepared call | Work IQ processes only the supplied text; no enterprise search, retrieval or write |
 | 1:15-1:45 | Inspect the returned brief and its provenance statement | Exact boundary, session clearing, both reset events, cleanup and explicit exclusions |
-| 1:45-2:00 | Map the brief to the draft PR once ready | "Work IQ sharpened the criteria; the diff and tests show whether we implemented them." |
+| 1:45-2:00 | Map the brief to draft PR #2 and its 12 passing local tests | "Work IQ sharpened the criteria; the diff and tests show whether we implemented them." |
 
 **Work IQ analysis prompt:**
 
