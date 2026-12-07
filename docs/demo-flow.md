@@ -113,4 +113,4 @@ Use the seeded kiosk, not this reference pack:
 
 This is a sanitised presenter guide. The original attachment remains unchanged and is not published here.
 
-[Guide index](index.md) | [Hands-on exercises](05-exercises.md)
+[Guide index](index.md) | [Guardrails and tokens](05-guardrails-and-tokens.md)

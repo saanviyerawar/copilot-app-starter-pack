@@ -26,4 +26,4 @@ None of these toolkits is required to use the examples.
 ## Coming from Azure DevOps?
 Keep existing ADO workflows where useful. An Azure DevOps MCP integration is optional; app compatibility, authentication, exposed tools and PN approval need checking before demonstrating it (verify). No server or credentials are bundled here.
 
-[Previous: canvas](03-canvas.md) · [Guide index](index.md) · [Next: exercises](05-exercises.md)
+[Previous: canvas](03-canvas.md) · [Guide index](index.md) · [Next: guardrails and tokens](05-guardrails-and-tokens.md)

@@ -11,6 +11,6 @@
 | Add tools | Use PN-approved MCP/plugin configuration; see [setup checks](04-harness-and-toolkits.md) |
 | Set repo rules | Merge existing `AGENTS.md` / `.github/copilot-instructions.md`; do not overwrite them |
 
-App controls and feature availability: confirm the checks in [guides 1–6](index.md) before demonstrating them (verify).
+App controls and feature availability: confirm the checks in [guides 1–5](index.md) before demonstrating them (verify).
 
-[Guide index](index.md) · [Hands-on exercises](05-exercises.md)
+[Guide index](index.md) · [Guardrails and tokens](05-guardrails-and-tokens.md)

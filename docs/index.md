@@ -11,7 +11,6 @@ Reference guides for the 35-minute enablement session and the following build sp
 | 2 | [Projects and sessions](02-projects-and-sessions.md) | 10 min |
 | 3 | [Integrated Canvas](03-canvas.md) | 10 min |
 | 4 | [Harnesses and toolkits](04-harness-and-toolkits.md) | 20 min |
-| 5 | [Hands-on exercises](05-exercises.md) | 30–90 min |
-| 6 | [Guardrails, models and tokens](06-guardrails-and-tokens.md) | 5 min |
+| 5 | [Guardrails, models and tokens](05-guardrails-and-tokens.md) | 5 min |
 | — | [One-page cheat sheet](cheat-sheet.md) | — |
 | — | [Publishing this pack](publishing.md) | — |
