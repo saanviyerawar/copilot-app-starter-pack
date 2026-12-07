@@ -24,6 +24,7 @@ The repository and site are intentionally **public**. Keep employee data, secret
 | Path | Purpose |
 |---|---|
 | [docs/](docs/index.md) | Presenter demo flow, guides 00–05, cheat sheet and publishing guide — also published as GitHub Pages |
+| `docs/_layouts/`, `docs/_includes/`, `docs/_data/navigation.yml` | Shared Jekyll layout, theme, guide search and navigation |
 | [AGENTS.md](AGENTS.md) | Reference-pack rules and example kiosk brief |
 | `.github/copilot-instructions.md` | Repository custom instructions |
 | `.github/instructions/*.instructions.md` | Path-scoped instructions (Next.js front end, API contracts) |

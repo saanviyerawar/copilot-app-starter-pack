@@ -1,0 +1,44 @@
+- title: Start here
+  items:
+    - title: Overview
+      url: /
+      summary: The session journey and reference library.
+    - title: Presenter demo flow
+      url: /demo-flow.html
+      summary: The full 35-minute run sheet, prompts and fallbacks.
+- title: Bring your setup
+  items:
+    - title: Bring your customisations
+      number: "00"
+      url: /00-bring-your-customisations.html
+      summary: Move from VS Code or CLI to the app with your existing repository context.
+    - title: Install and sign in
+      number: "01"
+      url: /01-install.html
+      summary: Check account access, installation and the first session.
+- title: App reference
+  items:
+    - title: Projects and sessions
+      number: "02"
+      url: /02-projects-and-sessions.html
+      summary: Open the right repository, choose a mode and keep tasks separate.
+    - title: Integrated Canvas
+      number: "03"
+      url: /03-canvas.html
+      summary: Review a plan, inspect a running UI and keep evidence visible.
+    - title: Harnesses and toolkits
+      number: "04"
+      url: /04-harness-and-toolkits.html
+      summary: Understand instructions, agents, skills and optional integrations.
+    - title: Guardrails and tokens
+      number: "05"
+      url: /05-guardrails-and-tokens.html
+      summary: Keep data safe, changes reviewable and model usage focused.
+- title: Resources
+  items:
+    - title: Cheat sheet
+      url: /cheat-sheet.html
+      summary: A compact reference for common tasks and customisation files.
+    - title: Publishing this pack
+      url: /publishing.html
+      summary: Repository setup, public Pages and private organisation alternatives.

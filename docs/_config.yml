@@ -4,3 +4,9 @@ theme: jekyll-theme-primer
 plugins:
   - jekyll-optional-front-matter
   - jekyll-relative-links
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
