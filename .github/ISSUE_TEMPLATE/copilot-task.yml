@@ -1,0 +1,18 @@
+name: Copilot-ready task
+description: A well-scoped task that a person or an agent can pick up
+labels: ["copilot-ready"]
+body:
+  - type: textarea
+    id: context
+    attributes: {label: Context, description: "Why this matters; links to requirement / design"}
+    validations: {required: true}
+  - type: textarea
+    id: acceptance
+    attributes: {label: Acceptance criteria, description: "Testable bullet points"}
+    validations: {required: true}
+  - type: textarea
+    id: constraints
+    attributes: {label: Constraints, description: "Files in/out of scope, API contract, mock vs live"}
+  - type: dropdown
+    id: mode
+    attributes: {label: Suggested approach, options: ["Plan", "Interactive", "Autopilot", "Cloud agent"]}

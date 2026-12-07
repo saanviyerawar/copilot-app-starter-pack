@@ -1,0 +1,6 @@
+title: GitHub Copilot app — PN Starter Pack
+description: Get hands-on with the GitHub Copilot app after the enablement session
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-relative-links

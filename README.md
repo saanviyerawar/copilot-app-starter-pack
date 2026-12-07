@@ -1,0 +1,39 @@
+# GitHub Copilot app — Developer Starter Pack (Pacific National)
+
+Hands-on follow-up to the **GitHub Copilot App Enablement Session** (Day 1 of the PN Kiosk Hackathon, Tue 8 Dec 2026).
+Use it during the build sprints and afterwards to keep practising.
+
+This is a **reference pack**, not the runnable kiosk. Use the seeded kiosk repository for application code, tests and Sandpit deployment.
+
+> **Site URL:** `https://<pn-org>.github.io/pn-copilot-app-starter-pack/` is a public-site pattern only. Private Pages uses a different hostname. Share the actual URL from repository **Settings → Pages** after following the [publishing guide](docs/publishing.md).
+
+## 15-minute quick start
+| Step | Do this | Done when |
+|---|---|---|
+| 1 | [Install and sign in](docs/01-install.md) | The app opens and you are signed in with your PN GitHub account |
+| 2 | [Open the seeded kiosk repo](docs/02-projects-and-sessions.md) | A session can read the kiosk files |
+| 3 | Start a **Plan** session: *"Explain this repo's structure and how to run it locally. Don't change anything."* | You get a plan, no edits |
+| 4 | [Import existing customisations selectively](docs/00-bring-your-customisations.md) on your team branch | Existing rules are preserved; the agent can explain the applicable conventions |
+| 5 | Pick a [hands-on exercise](docs/05-exercises.md) | Issue → branch → PR → Actions run |
+
+## What's inside
+| Path | Purpose |
+|---|---|
+| [docs/](docs/index.md) | Guides 00–06, cheat sheet and publishing guide — also published as GitHub Pages |
+| [AGENTS.md](AGENTS.md) | Reference-pack rules and example kiosk brief |
+| `.github/copilot-instructions.md` | Repository custom instructions |
+| `.github/instructions/*.instructions.md` | Path-scoped instructions (Next.js front end, API contracts) |
+| `.github/agents/` | Custom agents (kiosk reviewer, API contract checker) |
+| `.github/prompts/` | Reusable prompts (plan an issue, write tests) |
+| `.github/skills/` | Agent skill example (kiosk UI check) |
+| `.github/ISSUE_TEMPLATE/` | "Copilot-ready" issue template |
+| `.github/workflows/pages.yml` | Publishes `docs/` to GitHub Pages |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Propose an agent or skill via PR |
+| `.gitignore` | Node/Next.js outputs and local environment files |
+
+## Ground rules
+- Synthetic data only — **no employee data, secrets or production URLs** in prompts, issues or repos.
+- Use **Autopilot** only when the task, repo and allowed actions are clear; keep human review on every PR.
+- Log token usage, challenges and AI-assisted vs manual steps for the Day 2 playback.
+
+*Structure inspired by the Copilot product-teams template pattern (repo-as-source + agents/instructions/skills in `.github/`).*
