@@ -5,7 +5,7 @@ Use it during the build sprints and afterwards to keep practising.
 
 This is a **reference pack**, not the runnable kiosk. Use the seeded kiosk repository for application code, tests and Sandpit deployment.
 
-> **Site URL:** `https://<pn-org>.github.io/pn-copilot-app-starter-pack/` is a public-site pattern only. Private Pages uses a different hostname. Share the actual URL from repository **Settings → Pages** after following the [publishing guide](docs/publishing.md).
+> **Site URL:** `https://<pn-org>.github.io/copilot-app-starter-pack/` is a public-site pattern only. Private Pages uses a different hostname. Share the actual URL from repository **Settings → Pages** after following the [publishing guide](docs/publishing.md).
 
 ## 15-minute quick start
 | Step | Do this | Done when |

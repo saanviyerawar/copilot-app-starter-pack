@@ -16,7 +16,7 @@ Once the local commit exists:
 ```powershell
 gh auth status
 $owner = '<pn-org>'
-gh repo create "$owner/pn-copilot-app-starter-pack" --private --source . --remote origin
+gh repo create "$owner/copilot-app-starter-pack" --private --source . --remote origin
 git push -u origin main
 ```
 
@@ -30,7 +30,7 @@ Confirm the authenticated account can create a private repo in that organisation
 5. After setup, run the workflow manually or push to `main`. The first push may fail if Pages was not enabled yet; rerun after configuring it:
 
 ```powershell
-gh workflow run pages.yml --ref main --repo "$owner/pn-copilot-app-starter-pack"
+gh workflow run pages.yml --ref main --repo "$owner/copilot-app-starter-pack"
 ```
 
 Every push to `main` builds **only `docs/`** with Jekyll, uploads `_site/` and deploys through the `github-pages` environment. Markdown links are rewritten by `jekyll-relative-links`; `jekyll-optional-front-matter` includes guides without YAML headers.
