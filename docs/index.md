@@ -9,8 +9,8 @@ home: true
     <h1 id="session-title">GitHub Copilot<br>App Enablement</h1>
     <p class="hero-lead">Bring the agents, skills and instructions you already use in VS Code and CLI. See how they fit into the app, with your repository at the centre.</p>
     <div class="hero-actions">
-      <a class="button button-primary" href="{{ '/00-bring-your-customisations.html' | relative_url }}">Bring your setup <span aria-hidden="true">&#8594;</span></a>
-      <a class="button" href="#guides-title">Browse the guides <span aria-hidden="true">&#8595;</span></a>
+      <a class="button button-primary" href="{{ '/before-the-session.html' | relative_url }}">Before the session <span aria-hidden="true">&#8594;</span></a>
+      <a class="button" href="#modules-title">Explore the modules <span aria-hidden="true">&#8595;</span></a>
     </div>
     <p class="hero-meta">Pacific National kiosk hackathon &middot; 8 December 2026<br>App features, Integrated Canvas, Projects, harnesses and toolkits.</p>
   </div>
@@ -34,6 +34,12 @@ home: true
   </p>
 </aside>
 
+<section class="home-section" aria-labelledby="event-title">
+  <div class="section-heading"><h2 id="event-title">Built for the kiosk hackathon</h2></div>
+  <p class="section-intro">A developer reference for the 1.5-day Pacific National hackathon: Next.js and TypeScript, APIs through the gateway to TMS, a mock-backend fallback, and Azure Sandpit delivery through GitHub Actions.</p>
+  <p>Use the modules around the enablement session and during the build sprints. Follow one small change from issue to reviewed code, integration evidence and non-production delivery. This is not a timed lab or a replacement for the event agenda.</p>
+</section>
+
 <section class="home-section" aria-labelledby="path-title">
   <div class="section-heading"><h2 id="path-title">Find your starting point</h2></div>
   <p class="section-intro">Setting up, moving your customisations, or looking something up? Start with the guide that fits.</p>
@@ -41,8 +47,8 @@ home: true
     <article class="path-card">
       <span class="card-label">For getting started</span>
       <h3>Get the app ready</h3>
-      <p>Check installation, account access and your first repository session.</p>
-      <a href="{{ '/01-install.html' | relative_url }}">Install and sign in <span aria-hidden="true">&#8594;</span></a>
+      <p>Check your account, local tooling, kiosk clone and safe test data.</p>
+      <a href="{{ '/before-the-session.html' | relative_url }}">Read the readiness checklist <span aria-hidden="true">&#8594;</span></a>
     </article>
     <article class="path-card">
       <span class="card-label">For developers</span>
@@ -56,6 +62,25 @@ home: true
       <p>Find the right workflow, file or guardrail without reading the whole pack.</p>
       <a href="{{ '/cheat-sheet.html' | relative_url }}">Open the cheat sheet <span aria-hidden="true">&#8594;</span></a>
     </article>
+  </div>
+</section>
+
+<section class="home-section" aria-labelledby="modules-title">
+  <div class="section-heading"><h2 id="modules-title">Eight developer modules</h2></div>
+  <p class="section-intro">Read in order or jump to the decision in front of you. These are reference modules, not hands-on exercises.</p>
+  <div class="guide-grid">
+{% for group in site.data.navigation %}
+{% for item in group.items %}
+{% if item.module %}
+<article class="guide-card module-card">
+  <span class="card-label">MODULE {{ item.module }}</span>
+  <h3>{{ item.title | escape }}</h3>
+  <p>{{ item.summary | escape }}</p>
+  <a href="{{ item.url | relative_url }}">Read module {{ item.module }} <span aria-hidden="true">&#8594;</span></a>
+</article>
+{% endif %}
+{% endfor %}
+{% endfor %}
   </div>
 </section>
 

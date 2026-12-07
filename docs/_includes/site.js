@@ -74,7 +74,7 @@
     results.hidden = !query;
     if (!query) return;
     const matches = guides.filter(guide =>
-      `${guide.title} ${guide.summary} ${guide.group}`.toLocaleLowerCase("en-AU").includes(query));
+      `${guide.module ? `module ${guide.module} ` : ""}${guide.title} ${guide.summary} ${guide.group}`.toLocaleLowerCase("en-AU").includes(query));
     status.textContent = matches.length
       ? `${matches.length} ${matches.length === 1 ? "guide" : "guides"} found`
       : "No matching guides. Try a topic such as skills, canvas or tokens.";
@@ -83,7 +83,7 @@
       link.className = "search-result";
       link.href = themedUrl(guide.url);
       const title = document.createElement("strong");
-      title.textContent = guide.title;
+      title.textContent = guide.module ? `Module ${guide.module}: ${guide.title}` : guide.title;
       const summary = document.createElement("span");
       summary.textContent = guide.summary;
       link.append(title, summary);

@@ -16,6 +16,7 @@
       {% for item in group.items %}
         {% if item.url == page.url %}
           {% assign current_title = item.title %}
+          {% assign current_module = item.module %}
         {% endif %}
       {% endfor %}
     {% endfor %}
@@ -65,7 +66,7 @@
                 {% for item in group.items %}
                   <li>
                     <a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>
-                      {% if item.number %}<span class="nav-number">{{ item.number }}</span>{% endif %}
+                      {% if item.module %}<span class="nav-number">M{{ item.module }}</span>{% elsif item.number %}<span class="nav-number">{{ item.number }}</span>{% endif %}
                       <span>{{ item.title | escape }}</span>
                     </a>
                   </li>
@@ -80,6 +81,19 @@
         {% unless page.home %}
           <div class="breadcrumb"><a href="{{ '/' | relative_url }}">Overview</a><span aria-hidden="true">/</span><span>{{ current_title | escape }}</span></div>
         {% endunless %}
+        {% if current_module %}
+          <nav class="module-route" aria-label="Developer modules">
+            <ol>
+              {% for group in site.data.navigation %}
+                {% for item in group.items %}
+                  {% if item.module %}
+                    <li><a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="step"{% endif %}><span>{{ item.module }}</span>{{ item.short | escape }}</a></li>
+                  {% endif %}
+                {% endfor %}
+              {% endfor %}
+            </ol>
+          </nav>
+        {% endif %}
         <article class="{% if page.home %}home-content{% else %}article-content{% endif %}">
           {{ content }}
         </article>

@@ -1,5 +1,5 @@
 title: GitHub Copilot App Enablement Session
-description: Developer guides for app features, Integrated Canvas, Projects, harnesses and toolkits
+description: Developer modules and guides for Copilot app enablement, repository context, build/test, review and non-production delivery
 theme: jekyll-theme-primer
 plugins:
   - jekyll-optional-front-matter

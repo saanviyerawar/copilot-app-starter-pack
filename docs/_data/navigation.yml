@@ -3,6 +3,51 @@
     - title: Overview
       url: /
       summary: The developer reference library.
+    - title: Before the session
+      url: /before-the-session.html
+      summary: Prepare your account, kiosk clone, local tooling and safe test data.
+- title: Developer modules
+  items:
+    - title: Setup check
+      module: "1"
+      short: Setup
+      url: /modules/01-setup-check.html
+      summary: Confirm app access, the seeded repository and your local development baseline.
+    - title: Repository context and client hand-offs
+      module: "2"
+      short: Context
+      url: /modules/02-repository-context.html
+      summary: Bring instructions, agents and skills from VS Code and CLI into the app.
+    - title: Plan a bounded change
+      module: "3"
+      short: Plan
+      url: /modules/03-plan-a-change.html
+      summary: Turn a kiosk issue into acceptance criteria, a small plan and a test approach.
+    - title: Build and test a vertical slice
+      module: "4"
+      short: Build
+      url: /modules/04-build-and-test.html
+      summary: Connect Next.js UI, typed API contracts and mock fallback with evidence.
+    - title: Review through a pull request
+      module: "5"
+      short: Review
+      url: /modules/05-review-a-pull-request.html
+      summary: Review the diff, tests and integration risks before a human approves the change.
+    - title: Deliver to the Azure Sandpit
+      module: "6"
+      short: Deliver
+      url: /modules/06-sandpit-delivery.html
+      summary: Follow the application pipeline from a reviewed commit to a non-production smoke check.
+    - title: Work-item hand-offs and playback
+      module: "7"
+      short: Handoffs
+      url: /modules/07-work-items-and-playback.html
+      summary: Link issues, PRs and evidence; keep Azure DevOps ownership clear and capture learnings.
+    - title: Which tool when
+      module: "8"
+      short: Tools
+      url: /modules/08-which-tool-when.html
+      summary: Choose the app, VS Code or CLI; use connectors, automations and dashboards deliberately.
 - title: Bring your setup
   items:
     - title: Bring your customisations

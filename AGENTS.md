@@ -1,7 +1,7 @@
 # AGENTS.md — PN Copilot app starter pack
 
 ## Working in this reference pack
-This repository contains documentation and reusable customisations, not a runnable kiosk. Keep changes small, check local Markdown links and YAML front matter, and keep guides 00–05 aligned with `docs/index.md`. Do not run kiosk npm commands or deploy to the Sandpit from this pack.
+This repository contains documentation and reusable customisations, not a runnable kiosk. Keep changes small, check local Markdown links and YAML front matter, and keep guides 00–05 and developer modules 1–8 aligned with `docs/index.md` and `docs/_data/navigation.yml`. Modules are reference material, not hands-on exercises. Presenter notes stay in the root README, outside the Pages source. Do not run kiosk npm commands or deploy to the Sandpit from this pack.
 
 The kiosk brief below is an example to adapt when importing this file into the seeded kiosk repository. Confirm its paths, scripts and environment variables against that repository. Do not overwrite existing instructions.
 
